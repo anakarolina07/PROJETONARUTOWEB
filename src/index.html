@@ -1,15 +1,83 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World!</title>
+  <title>Catálogo de livros | Estante</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-  <h1>Hello World!</h1>
-  <p>Bem-vindo ao meu site.</p>
-</body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Estante</a>
+  </header>
 
+  <main class="container">
+    <h1>Catálogo de livros</h1>
+
+    <div class="layout">
+      <search class="filters">
+        <form>
+          <h2>Filtrar</h2>
+          <label for="busca">Título ou autor</label>
+          <input type="search" id="busca" name="q" placeholder="Ex.: Machado">
+          <label for="genero">Gênero</label>
+          <select id="genero" name="genero">
+            <option value="">Todos</option>
+            <option>Romance</option>
+            <option>Novela</option>
+          </select>
+          <button type="submit">Filtrar</button>
+        </form>
+      </search>
+
+      <section aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados">Resultados</h2>
+        <p class="count">3 livros encontrados</p>
+
+        <ul class="cards">
+          <li>
+            <article class="card">
+              <img src="https://placehold.co/300x450?text=Dom+Casmurro"
+                   alt="Capa de Dom Casmurro" width="300" height="450">
+              <div class="card-body">
+                <h3>Dom Casmurro</h3>
+                <p class="autor">Machado de Assis</p>
+                <p class="info">Romance · <time datetime="1899">1899</time></p>
+                <a href="#" class="card-link">Ver detalhes</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <img src="https://placehold.co/300x450?text=O+Alienista"
+                   alt="Capa de O Alienista" width="300" height="450">
+              <div class="card-body">
+                <h3>O Alienista</h3>
+                <p class="autor">Machado de Assis</p>
+                <p class="info">Novela · <time datetime="1882">1882</time></p>
+                <a href="#" class="card-link">Ver detalhes</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <img src="https://placehold.co/300x450?text=Iracema"
+                   alt="Capa de Iracema" width="300" height="450">
+              <div class="card-body">
+                <h3>Iracema</h3>
+                <p class="autor">José de Alencar</p>
+                <p class="info">Romance · <time datetime="1865">1865</time></p>
+                <a href="#" class="card-link">Ver detalhes</a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Estante · Projeto de Web I</p>
+  </footer>
+</body>
 </html>
