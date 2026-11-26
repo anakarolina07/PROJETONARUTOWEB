@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar Pokémon | Estante</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pokemon.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Estante</a>
+  </header>
+
+  <main class="container">
+    <h1>Buscar Pokémon</h1>
+
+    <div class="layout">
+      <search class="filters">
+        <form>
+          <label for="nome">Nome</label>
+          <input type="search" id="nome" name="nome" placeholder="Ex.: pikachu" required>
+          <button type="submit">Buscar</button>
+        </form>
+      </search>
+
+      <section aria-labelledby="titulo-resultado">
+        <h2 id="titulo-resultado">Resultado</h2>
+        <p class="count" role="status"></p>
+        <div class="cards"></div>
+      </section>
+    </div>
+  </main>
+
+  <template id="modelo-pokemon">
+    <article class="card">
+      <img class="sprite" src="" alt="" width="96" height="96">
+      <div class="card-body">
+        <h3></h3>
+        <p class="tipos"></p>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
