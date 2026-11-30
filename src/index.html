@@ -3,58 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de livros | Estante</title>
+  <title>Diretório Naruto</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="logo">Estante</a>
+  <header class="topbar">
+    <button class="menu-button" type="button" aria-label="Abrir filtros">☰</button>
+    <a href="index.html" class="logo" aria-label="Diretório Naruto">
+      <span>NARUTO</span>
+    </a>
+    <button class="settings-button" type="button" aria-label="Configurações">⚙</button>
   </header>
 
-  <main class="container">
-    <h1>Catálogo de livros</h1>
+  <aside class="sidebar" aria-label="Menu principal">
+    <nav>
+      <button class="nav-item active" type="button" data-filtro="todos"><span>⌂</span> Personagens</button>
+      <button class="nav-item" type="button" data-filtro="protagonistas"><span>♙</span> Protagonistas</button>
+      <button class="nav-item" type="button" data-filtro="favoritos"><span>♡</span> Favoritos</button>
+      <button class="nav-item" type="button" data-filtro="sobre"><span>ⓘ</span> Sobre</button>
+    </nav>
+  </aside>
 
-    <div class="layout">
-      <search class="filters">
-        <form>
-          <h2>Filtrar</h2>
-          <label for="busca">Título ou autor</label>
-          <input type="search" id="busca" name="q" placeholder="Ex.: Machado">
-          <label for="genero">Gênero</label>
-          <select id="genero" name="genero">
-            <option value="">Todos</option>
-            <option>Romance</option>
-            <option>Novela</option>
-          </select>
-          <button type="submit">Filtrar</button>
-        </form>
-      </search>
-
-      <section aria-labelledby="titulo-resultados">
-        <h2 id="titulo-resultados">Resultados</h2>
-        <p class="count" role="status"></p>
-        <ul class="cards"></ul>
-      </section>
+  <main class="page">
+    <div class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" id="busca" name="q" placeholder="Buscar personagem..." autocomplete="off">
     </div>
+
+    <section class="directory" aria-labelledby="titulo-pagina">
+      <div class="directory-heading">
+        <h1 id="titulo-pagina">Personagens</h1>
+        <button class="filter-button" type="button">Filtrar</button>
+      </div>
+      <div class="category-tabs" aria-label="Categorias">
+        <button type="button" data-categoria="Todos" class="active">Todos</button>
+        <button type="button" data-categoria="Protagonistas">Via da Folha</button>
+        <button type="button" data-categoria="Akatsuki">Akatsuki</button>
+        <button type="button" data-categoria="Outros">Outros</button>
+      </div>
+      <p class="count" role="status"></p>
+      <div class="cards"></div>
+    </section>
+
+    <aside class="filter-panel" aria-label="Filtros">
+      <form id="filtros">
+        <div class="filter-header">
+          <button class="close-filters" type="button" aria-label="Fechar filtros">‹</button>
+          <h2>Buscar e Filtrar</h2>
+        </div>
+        <label for="busca-filtro">Nome</label>
+        <input type="search" id="busca-filtro" placeholder="Sasuke">
+        <label>Vila</label>
+        <div class="pills" data-filtro-grupo="vila">
+          <button type="button" data-value="Todos" class="active">Todos</button>
+          <button type="button" data-value="Vila da Folha">Vila da Folha</button>
+          <button type="button" data-value="Vila da Areia">Vila da Areia</button>
+          <button type="button" data-value="Outras">Outras</button>
+        </div>
+        <label>Clã</label>
+        <div class="pills" data-filtro-grupo="cla">
+          <button type="button" data-value="Todos" class="active">Todos</button>
+          <button type="button" data-value="Uchiha">Uchiha</button>
+          <button type="button" data-value="Hyuga">Hyuga</button>
+          <button type="button" data-value="Outros">Outros</button>
+        </div>
+        <label>Tipo de personagem</label>
+        <div class="pills" data-filtro-grupo="tipo">
+          <button type="button" data-value="Todos" class="active">Todos</button>
+          <button type="button" data-value="Jinchuuriki">Jinchuuriki</button>
+          <button type="button" data-value="Sannin">Sannin</button>
+          <button type="button" data-value="Outros">Outros</button>
+        </div>
+        <button class="apply-filters" type="submit">Aplicar filtros</button>
+      </form>
+    </aside>
   </main>
 
-  <footer class="site-footer">
-    <p>© 2026 Estante · Projeto de Web I</p>
-  </footer>
+  <nav class="mobile-nav" aria-label="Navegação">
+    <button type="button" class="active"><span>⌂</span>Início</button>
+    <button type="button"><span>♙</span>Personagens</button>
+    <button type="button"><span>♡</span>Favoritos</button>
+    <button type="button"><span>ⓘ</span>Sobre</button>
+  </nav>
 
   <template id="modelo-card">
-    <li>
-      <article class="card">
-        <img src="" alt="" width="300" height="450">
-        <div class="card-body">
-          <h3></h3>
-          <p class="autor"></p>
-          <p class="info"></p>
-          <a href="#" class="card-link">Ver detalhes</a>
-        </div>
-      </article>
-    </li>
+    <article class="character-card" tabindex="0">
+      <img src="" alt="">
+      <div class="character-card-body">
+        <h2></h2>
+        <p><span class="status-dot"></span><span class="vila"></span></p>
+      </div>
+    </article>
   </template>
+
+  <dialog class="character-dialog">
+    <button class="dialog-close" type="button" aria-label="Fechar">×</button>
+    <div class="dialog-cover"><img src="" alt=""></div>
+    <article class="dialog-content">
+      <h2></h2>
+      <p class="dialog-meta"></p>
+      <dl>
+        <div><dt>Idade</dt><dd class="idade"></dd></div>
+        <div><dt>Altura</dt><dd class="altura"></dd></div>
+        <div><dt>Peso</dt><dd class="peso"></dd></div>
+        <div><dt>Clã</dt><dd class="cla"></dd></div>
+      </dl>
+      <h3>Tipo</h3>
+      <div class="dialog-tags"></div>
+      <h3>Descrição</h3>
+      <p class="descricao"></p>
+      <button class="dialog-favorite" type="button">♡ Adicionar aos favoritos</button>
+    </article>
+  </dialog>
 </body>
 </html>
